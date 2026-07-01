@@ -82,7 +82,7 @@
     background: linear-gradient(135deg, #3a3a44 0%, #2c2c34 50%, #24242c 100%);
     border-radius: var(--radius);
     padding: 28px 24px 24px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     overflow: hidden;
     box-shadow: var(--shadow);
   }
@@ -139,7 +139,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     padding: 0 4px;
   }
   .section-header .diamond-icon {
@@ -155,15 +155,16 @@
 
   /* ======= 服务卡片网格（大卡片式）======= */
   .services-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: -4px;
     margin-bottom: 16px;
   }
   .svc-card {
     background: var(--card-bg);
     border-radius: var(--radius);
-    padding: 20px 18px 18px;
+    padding: 14px 12px 12px;
     box-shadow: var(--shadow);
     border: 1.5px solid transparent;
     transition: all .25s cubic-bezier(.4,0,.2,1);
@@ -193,16 +194,16 @@
   .svc-card-top {
     display: flex;
     align-items: flex-start;
-    gap: 14px;
+    gap: 10px;
     position: relative;
     z-index: 1;
   }
   .svc-card-icon {
-    width: 56px; height: 56px;
-    border-radius: 16px;
+    width: 40px; height: 40px;
+    border-radius: 12px;
     background: var(--icon-bg);
     display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
+    font-size: 22px;
     flex-shrink: 0;
     transition: all .25s cubic-bezier(.4,0,.2,1);
   }
@@ -212,22 +213,17 @@
   }
   .svc-card-body { flex: 1; }
   .svc-card-title {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text-p);
-    margin-bottom: 6px;
+    margin-bottom: 0;
     line-height: 1.35;
-  }
-  .svc-card-desc {
-    font-size: 13px;
-    color: var(--text-s);
-    line-height: 1.65;
   }
   .svc-card-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
+    gap: 5px;
+    margin-top: 8px;
     position: relative;
     z-index: 1;
   }
@@ -281,6 +277,15 @@
     margin-bottom: 16px;
     box-shadow: var(--shadow);
     border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .form-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-l));
   }
 
   .form-group {
@@ -324,8 +329,15 @@
   .form-group textarea::placeholder { color: #bbb; }
   .form-group textarea {
     resize: vertical;
-    min-height: 80px;
+    min-height: 120px;
     line-height: 1.5;
+  }
+  .textarea-wrapper { position: relative; overflow: hidden; }
+  .guide-overlay {
+    position: absolute; left: 14px; top: 13px; right: 0;
+    color: #bbb; font-size: 14px; line-height: 1.5; pointer-events: none;
+    white-space: pre-wrap; word-break: break-word;
+    bottom: 0;
   }
   .form-group select option { background: #fff; }
 
@@ -409,10 +421,9 @@
   /* ======= 响应式 ======= */
   @media (max-width: 380px) {
     .container { padding: 12px 12px 100px; }
-    .svc-card-icon { width: 48px; height: 48px; font-size: 24px; }
-    .svc-card-title { font-size: 14px; }
-    .svc-card-desc { font-size: 12px; }
-    .svc-tag { font-size: 11px; padding: 3px 8px; }
+    .svc-card-icon { width: 36px; height: 36px; font-size: 20px; }
+    .svc-card-title { font-size: 13px; }
+    .svc-tag { font-size: 10.5px; padding: 3px 8px; }
   }
 
   ::-webkit-scrollbar { width: 0; }
@@ -433,20 +444,19 @@
   </div>
 
   <!-- 服务选择 -->
-  <div class="section-header">
-    <h2>请选择咨询类型</h2>
-  </div>
 
   <div class="services-panel">
 
     <!-- 手机选购 -->
-    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)">
+    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)" data-placeholder="例如：
+- 想换一台拍照好的手机，预算5000左右
+- 折叠屏和直板机怎么选，日常使用哪个更合适
+- 新款 iPhone 什么时候入手比较划算">
       <input type="checkbox" value="手机选购咨询">
       <div class="svc-card-top">
         <div class="svc-card-icon">📱</div>
         <div class="svc-card-body">
           <div class="svc-card-title">手机选购咨询</div>
-          <div class="svc-card-desc">折叠屏质感对比、iPhone换机时机判断、拍照手机推荐等</div>
         </div>
         <div class="check-circle"></div>
       </div>
@@ -458,13 +468,15 @@
     </label>
 
     <!-- 台式机/电脑 -->
-    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)">
-      <input type="checkbox" value="台式机/电脑选购">
+    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)" data-placeholder="例如：
+- 需要配一台能跑本地AI模型的电脑
+- 高性能台式机配置推荐，预算1万以内
+- 迷你小主机当开发机够用吗，性能对比一下">
+      <input type="checkbox" value="电脑选购咨询">
       <div class="svc-card-top">
         <div class="svc-card-icon">💻</div>
         <div class="svc-card-body">
-          <div class="svc-card-title">台式机 / 电脑选购</div>
-          <div class="svc-card-desc">高性能主机配置、AI大模型显卡适配、迷你主机性能对比等</div>
+          <div class="svc-card-title">电脑选购咨询</div>
         </div>
         <div class="check-circle"></div>
       </div>
@@ -476,13 +488,15 @@
     </label>
 
     <!-- 办公家具 -->
-    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)">
+    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)" data-placeholder="例如：
+- 想了解哪个牌子的人体工学椅适合久坐
+- 升降桌桌板材质怎么选，实木还是复合板
+- 长时间办公，椅子+桌子一套预算3000左右">
       <input type="checkbox" value="办公家具选购">
       <div class="svc-card-top">
         <div class="svc-card-icon">🪑</div>
         <div class="svc-card-body">
           <div class="svc-card-title">办公家具选购</div>
-          <div class="svc-card-desc">人体工学椅舒适度评测、升降桌桌板材质与品牌推荐等</div>
         </div>
         <div class="check-circle"></div>
       </div>
@@ -494,13 +508,15 @@
     </label>
 
     <!-- 更多购买建议 -->
-    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)">
+    <label class="svc-card" ontouchstart="" onclick="toggleCard(this)" data-placeholder="例如：
+- 公司需要采购一批打印机，推荐性价比高的型号
+- 4K显示器选哪款，设计用途预算2000
+- 其他办公数码设备选购，帮忙给个方案">
       <input type="checkbox" value="更多购买建议">
       <div class="svc-card-top">
         <div class="svc-card-icon">🔧</div>
         <div class="svc-card-body">
           <div class="svc-card-title">更多购买建议</div>
-          <div class="svc-card-desc">打印机/显示器/网络设备等各类办公数码产品选购指导</div>
         </div>
         <div class="check-circle"></div>
       </div>
@@ -516,35 +532,23 @@
   <!-- 申请表单 -->
   <div class="form-panel">
     <div class="section-header">
-      <h2>您的信息</h2>
+      <h2>需求内容</h2>
     </div>
     <div class="form-group">
-      <label>企业微信英文名<span class="required">*</span></label>
-      <input type="text" id="userName" placeholder="如：patfootliu" autocomplete="username">
-    </div>
-    <div class="form-group">
-      <label>预算范围</label>
-      <div class="select-wrap">
-        <select id="budget">
-          <option value="">请选择预算范围（选填）</option>
-          <option value="3000以下">3000 元以下</option>
-          <option value="3000-5000">3000 - 5000 元</option>
-          <option value="5000-8000">5000 - 8000 元</option>
-          <option value="8000-12000">8000 - 12000 元</option>
-          <option value="12000-20000">12000 - 20000 元</option>
-          <option value="20000以上">20000 元以上</option>
-        </select>
+      <label>需求内容<span class="required">*</span></label>
+      <div class="textarea-wrapper">
+        <textarea id="remark" placeholder=""></textarea>
+        <div class="guide-overlay" id="remarkGuide">例如：
+- 想换一台拍照好的手机，预算5000左右
+- 需要配一台能跑本地AI模型的电脑
+- 想了解哪个牌子的人体工学椅适合久坐</div>
       </div>
-    </div>
-    <div class="form-group">
-      <label>具体需求描述<span class="required">*</span></label>
-      <textarea id="remark" placeholder="请简要描述您的需求，例如：&#10;- 想换一台拍照好的手机，预算5000左右&#10;- 需要配一台能跑本地AI模型的电脑&#10;- 想了解哪个牌子的人体工学椅适合久坐"></textarea>
     </div>
   </div>
 
   <!-- 提交按钮 -->
   <div class="submit-area">
-    <button class="submit-btn" onclick="submitForm()">提交咨询</button>
+    <button class="submit-btn" onclick="submitForm()">通知专员</button>
   </div>
 
   <div class="footer">8000VIP 服务专线 · 专员将在 15 分钟内联系您</div>
@@ -558,89 +562,32 @@
     const cb = card.querySelector('input[type="checkbox"]');
     cb.checked = !cb.checked;
     card.classList.toggle('selected', cb.checked);
+    updateGuide();
   }
 
-  // ========== VIP用户 → 专员 RTX 映射表 ==========
-  const vipSpecialistMap = {
-    'stevenma': 'kirajzhang', 'colinyao': 'kirajzhang', 'tom': 'patfootliu', 'sammi': 'kirajzhang', 'annagao': 'kirajzhang',
-    'tingyin': 'kirajzhang', 'mmliu': 'meteorwang', 'brody': 'chriskcli', 'enzozhang': 'kirajzhang', 'thomsonji': 'rickiezhong',
-    'sagehuang': 'minghuishi', 'marshou': 'meteorwang', 'ericma': 'kirajzhang', 'gramxu': 'kirajzhang', 'mancoyang': 'kirajzhang',
-    'cicyli': 'baozhatang', 'lankyzheng': 'meteorwang', 'simonwu': 'v_gdyou', 'yli': 'v_gdyou', 'sophieqiu': 'minghuishi',
-    'frogjing': 'v_gdyou', 'cobychiu': 'patfootliu', 'paulchen': 'rickiezhong', 'xiaochaozhang': 'rickiezhong', 'qishengwu': 'awmzhang',
-    'wang': 'v_puxuwu', 'minyizhang': 'v_gdyou', 'dowsontong': 'patfootliu', 'lorainpeng': 'awmzhang', 'chamzhong': 'patfootliu',
-    'lincker': 'patfootliu', 'bonzhu': 'v_zyunluo', 'andyhuang': 'davidliao', 'simonzhong': 'eballchen', 'zeus': 'davidliao',
-    'leon': 'sunnywang', 'leolyliu': 'sunnywang', 'vigozhang': 'v_lxtoli', 'xuedanzhong': 'v_lxtoli', 'tinaykma': 'sunnywang',
-    'thirty': 'sunnywang', 'ewellzhao': 'sunnywang', 'suman': 'sunnywang', 'caitlynchen': 'sunnywang', 'jeffhan': 'sunnywang',
-    'helenluan': 'sunnywang', 'jonathanhe': 'sunnywang', 'allenzhang': 'baozhatang', 'tedhuang': 'baozhatang', 'harveyzhou': 'baozhatang',
-    'lakezeng': 'baozhatang', 'geraldhu': 'baozhatang', 'qingweilu': 'baozhatang', 'marshzhang': 'baozhatang', 'arthuryeung': 'patfootliu',
-    'daniel': 'patfootliu', 'jamesm': 'chriskcli', 'ls': 'davidliao', 'mark': 'kirajzhang', 'martinlau': 'chriskcli',
-    'ponyma': 'chriskcli', 'johnlo': 'chriskcli', 'xidan': 'patfootliu', 'charles': 'patfootliu', 'tony': 'patfootliu',
-    'bill': 'rickiezhong', 'chenjerry': 'kirajzhang', 'jacky': 'eballchen', 'vincentwang': 'kirajzhang', 'susan': 'awmzhang',
-    'freedomli': 'eballchen', 'dega': 'eballchen', 'haigangma': 'eballchen', 'maggiewei': 'patfootliu', 'benchoy': 'eballchen',
-    'mklo': 'eballchen', 'leoxie': 'eballchen', 'xgaxu': 'rickiezhong', 'samxu': 'eballchen', 'davislin': 'patfootliu',
-    'sabinewu': 'awmzhang', 'jasonsi': 'eballchen', 'candyshen': 'awmzhang', 'lingtang': 'eballchen', 'howezheng': 'rickiezhong',
-    'xiaokang': 'baozhatang', 'sharondiao': 'eballchen', 'yingxiali': 'eballchen', 'ericali': 'eballchen', 'coolcyang': 'davidliao',
-    'lucazhu': 'awmzhang', 'davidyu': 'davidliao', 'reganxie': 'davidliao', 'irenehuang': 'davidliao', 'laurawu': 'rickiezhong',
-    'lala': 'sunnywang', 'jeli': 'sunnywang', 'hengxiao': 'v_puxuwu', 'cchan': 'awmzhang', 'dannyseto': 'chriskcli',
-    'deliali': 'eballchen', 'wytsang': 'chriskcli', 'flin': 'rickiezhong', 'ericzheng': 'davidliao', 'poshuyeung': 'chriskcli',
-    'danyingma': 'v_lxtoli', 'gangs': 'davidliao', 'karlxu': 'awmzhang', 'polo': 'eballchen', 'ethanyu': 'minghuishi',
-    'alyssayang': 'v_dfcao', 'songzhou': 'meteorwang', 'clau': 'chriskcli', 'sharonxhli': 'awmzhang', 'alexchen': 'awmzhang',
-    'vernwang': 'sunnywang', 'arrowguo': 'eballchen', 'richardpu': 'chriskcli', 'derekyue': 'v_lxtoli', 'sherrygao': 'meteorwang',
-    'loriwu': 'v_puxuwu', 'angeltang': 'awmzhang', 'brianhsu': 'kirajzhang', 'nathanchen': 'kirajzhang', 'stephenliu': 'baozhatang',
-    'celia': 'patfootliu', 'rani': 'awmzhang', 'qinyan': 'patfootliu', 'leihuang': 'eballchen', 'shiwu': 'v_gdyou',
-    'yaoxia': 'v_lxtoli', 'catleung': 'chriskcli', 'katychen': 'eballchen', 'levinyao': 'v_lxtoli', 'leotang': 'eballchen',
-    'konthigali': 'v_dfcao', 'carlinshu': 'rickiezhong', 'daviddai': 'meteorwang', 'rayguo': 'rickiezhong', 'kikifan': 'v_gdyou',
-    'tristanye': 'kirajzhang', 'samanthamai': 'awmzhang', 'xuechaoli': 'v_lxtoli', 'robinzyli': 'sunnywang', 'cloudliu': 'meteorwang',
-    'winterzhao': 'kirajzhang', 'danyihong': 'rickiezhong', 'jackfeng': 'eballchen', 'bubuqian': 'minghuishi', 'snailcai': 'v_yxyxxxiao',
-    'henrysxu': 'v_zyunluo', 'haiyangyu': 'v_lxtoli', 'ruihao': 'v_lxtoli', 'yuyaowang': 'awmzhang', 'wiiwang': 'awmzhang',
-    'kittylai': 'meteorwang', 'afan': 'kirajzhang', 'lionxiao': 'sunnywang', 'angusdu': 'baozhatang', 'rachelyang': 'eballchen',
-    'fredaxu': 'awmzhang', 'shengyzhang': 'awmzhang', 'roxwang': 'awmzhang', 'sagezou': 'davidliao', 'wincoqin': 'rickiezhong',
-    'lollylou': 'davidliao', 'diwang': 'sunnywang', 'jackda': 'v_puxuwu', 'smittqiu': 'v_zyunluo', 'cyberchen': 'v_dbosu',
-    'jessieluo': 'v_zyunluo', 'eddiechan': 'meteorwang', 'royalchen': 'rickiezhong', 'yimingxu': 'awmzhang', 'ritaliu': 'awmzhang',
-    'fanli': 'eballchen', 'zhengyou': 'eballchen', 'lavali': 'rickiezhong', 'vincentwen': 'baozhatang', 'aleeshan': 'minghuishi',
-    'jewelyang': 'meteorwang', 'williamsun': 'eballchen', 'juliemczhu': 'baozhatang', 'cathyychen': 'eballchen', 'anderszhou': 'eballchen',
-    'wawaye': 'baozhatang', 'willluo': 'kirajzhang', 'simonswang': 'eballchen', 'kennyluo': 'eballchen', 'sallymeilin': 'eballchen',
-    'alexleung': 'chriskcli', 'allanliang': 'eballchen', 'hatilin': 'v_lxtoli', 'odingong': 'awmzhang', 'bridgehuang': 'rickiezhong',
-    'burtliu': 'v_puxuwu', 'terryli': 'sunnywang', 'amycxhuang': 'sunnywang', 'jimmiewu': 'kirajzhang', 'aimeechen': 'rickiezhong',
-    'kyleryuliu': 'sunnywang', 'zbf': 'eballchen', 'riverxie': 'meteorwang', 'cilightyang': 'kirajzhang', 'junoshin': 'meteorwang',
-    'loyolu': 'kirajzhang', 'avawu': 'awmzhang', 'alexanderng': 'chriskcli', 'juneyan': 'awmzhang', 'samuelfeng': 'kirajzhang',
-    'abnerchen': 'kirajzhang', 'wendyyhuang': 'chriskcli', 'wangqi': 'v_puxuwu', 'suanfang': 'sunnywang', 'andrawdai': 'v_puxuwu',
-    'shawnxiao': 'eballchen', 'kinkweng': 'baozhatang', 'lylechen': 'baozhatang', 'zhefeng': 'rickiezhong', 'ehomeliu': 'davidliao',
-    'willyang': 'davidliao', 'hytondeng': 'meteorwang', 'ivanyeung': 'eballchen', 'mikehu': 'eballchen', 'yueqili': 'eballchen',
-    'polkalu': 'meteorwang', 'wiselywang': 'awmzhang', 'wisonlee': 'v_dfcao', 'nicoyang': 'baozhatang', 'sogu': 'baozhatang',
-    'wqxun': 'minghuishi', 'coffeedang': 'meteorwang', 'leoyao': 'rickiezhong', 'feynmanli': 'sunnywang', 'irisli': 'eballchen',
-    'bobbyjin': 'meteorwang', 'handsomexu': 'kirajzhang', 'kiaixu': 'meteorwang', 'tommyli': 'awmzhang', 'ivypan': 'eballchen',
-    'kkdong': 'v_puxuwu', 'wrenzhang': 'rickiezhong', 'tkyu': 'sunnywang', 'alanxu': 'rickiezhong', 'brantli': 'awmzhang',
-    'saifeishi': 'v_gdyou', 'ethenzhang': 'v_lxtoli', 'bladedu': 'rickiezhong', 'noviahuang': 'sunnywang', 'tengfeifang': 'awmzhang',
-    'raymonddai': 'awmzhang', 'lenagao': 'kirajzhang', 'stevenliang': 'kirajzhang', 'rickli': 'kirajzhang', 'wawazhou': 'awmzhang',
-    'islandhe': 'awmzhang', 'yuezheng': 'minghuishi', 'foowang': 'awmzhang', 'joanfu': 'eballchen', 'ivyzheng': 'meteorwang',
-    'samqiangli': 'patfootliu', 'muyuanwang': 'v_lxtoli', 'cning': 'v_lxtoli', 'chaocui': 'sunnywang', 'nicolewang': 'v_dfcao',
-    'hermanzhao': 'meteorwang', 'gavinzli': 'v_zyunluo', 'hxhaoxu': 'sunnywang', 'meishi': 'v_lxtoli', 'reneyzhang': 'v_lxtoli',
-    'zhuanglzli': 'v_lxtoli', 'lanternlu': 'v_lxtoli', 'paterzheng': 'davidliao', 'steelchen': 'davidliao', 'ablegao': 'davidliao',
-    'alexguo': 'davidliao', 'stephenzou': 'davidliao', 'jomarlin': 'eballchen', 'avivali': 'sunnywang', 'daxchen': 'rickiezhong',
-    'littlekenwu': 'v_gdyou', 'trackynong': 'meteorwang', 'lilliyu': 'eballchen', 'vincentren': 'minghuishi', 'joriszhang': 'meteorwang',
-    'tianxliu': 'davidliao', 'carloshu': 'awmzhang', 'shrekyan': 'rickiezhong', 'tinajfxu': 'sunnywang', 'richazhang': 'awmzhang',
-    'ericsha': 'v_puxuwu', 'pyan': 'v_lxtoli', 'daniellwang': 'v_lxtoli', 'allennlin': 'sunnywang', 'skylarkyun': 'sunnywang',
-    'hjs': 'davidliao', 'davidkiang': 'chriskcli', 'shumenglu': 'chriskcli', 'amandagchen': 'chriskcli', 'samuelxyang': 'sunnywang',
-    'yachenwang': 'sunnywang', 'lilxxu': 'v_lxtoli', 'janehou': 'sunnywang', 'apolloyuan': 'v_lxtoli', 'zhidonzhang': 'v_lxtoli',
-    'meizizhu': 'minghuishi', 'rayning': 'rickiezhong', 'jimmyrichen': 'awmzhang', 'devinghou': 'eballchen', 'huayangsong': 'meteorwang',
-    'kenqczhang': 'awmzhang', 'crosbyli': 'awmzhang', 'cathydiao': 'v_lxtoli', 'lenafu': 'eballchen', 'simeonshang': 'v_puxuwu',
-    'johndlhe': 'awmzhang', 'yizhaoyao': 'awmzhang', 'yuyozhang': 'v_dfcao', 'greglliu': 'baozhatang', 'cassyzu': 'eballchen',
-    'hymanhyhe': 'v_gdyou', 'popeyecai': 'awmzhang', 'tszshuli': 'chriskcli', 'victrjtang': 'v_lxtoli', 'yyao': 'v_lxtoli',
-    'rogerxzhang': 'v_lxtoli', 'leonleicao': 'v_lxtoli', 'qianqwwang': 'v_lxtoli', 'daisyanchen': 'awmzhang', 'danshu': 'v_gdyou',
-    'jerrickgu': 'eballchen', 'belindaliu': 'eballchen', 'trancezhang': 'meteorwang', 'yangyshen': 'meteorwang', 'fabzeng': 'meteorwang',
-    'denielcheng': 'awmzhang', 'adamycyang': 'v_lxtoli', 'gavincjpang': 'chriskcli', 'alisaxiao': 'meteorwang', 'mickeyjin': 'eballchen',
-    'kirozhao': 'baozhatang', 'annielin': 'baozhatang', 'sunnyxu': 'baozhatang', 'shadowguo': 'rickiezhong', 'victorwan': 'v_puxuwu',
-    'deandjzhu': 'v_lxtoli', 'torresxu': 'v_lxtoli', 'pengchen': 'davidliao', 'richieyang': 'davidliao', 'jennizheng': 'v_lxtoli',
-    'davidxu': 'eballchen', 'powellli': 'v_puxuwu', 'hunterlong': 'sunnywang', 'candyyguo': 'awmzhang', 'houferchen': 'eballchen',
-    'louisluo': 'v_puxuwu', 'shanksyang': 'awmzhang', 'vigilyang': 'kirajzhang', 'bobsimons': 'sunnywang', 'harisonwang': 'sunnywang',
-    'markmowang': 'v_gdyou', 'leofluo': 'rickiezhong', 'solinqiu': 'eballchen', 'richardyu': 'meteorwang', 'cindywu': 'eballchen',
-    'lilinwang': 'chriskcli', 'chaoteng': 'sunnywang', 'batiliu': 'rickiezhong'
+  // 根据选中卡片动态更新需求提示
+  const cardHints = {
+    '手机选购咨询': '手机：预算/用途/品牌偏好',
+    '电脑选购咨询': '电脑：性能需求/用途/预算范围',
+    '办公家具选购': '家具：椅子/桌子/预算/使用时长',
+    '更多购买建议': '其他设备：具体品类/数量/预算'
   };
 
-  function getSpecialistRTX(userName) {
-    const rtx = (userName || '').toLowerCase().trim();
-    return vipSpecialistMap[rtx] || 'patfootliu';
+  function updateGuide() {
+    const guide = document.getElementById('remarkGuide');
+    if (!guide) return;
+    const checked = [...document.querySelectorAll('.svc-card.selected')];
+    if (checked.length === 0) {
+      guide.textContent = '例如：想换一台拍照好的手机，预算5000左右';
+    } else if (checked.length === 1) {
+      const ph = checked[0].dataset.placeholder || '';
+      const firstLine = ph.split('\n')[1] || '';
+      guide.textContent = '例如：' + firstLine.replace(/^- /, '').trim();
+    } else {
+      // 多选：一行搞定，不列每项
+      const names = checked.map(c => c.querySelector('.svc-card-title').textContent).join('、');
+      guide.textContent = '例如：' + names + '，请分别说明预算和需求';
+    }
   }
 
   // ========== 企微机器人 Webhook ==========
@@ -651,25 +598,21 @@
         .map(cb => cb.value);
     if (services.length === 0) return showToast('请至少选择一项咨询类型');
 
-    const name   = document.getElementById('userName').value.trim();
-    const budget = document.getElementById('budget').value;
     const remark = document.getElementById('remark').value.trim();
 
-    if (!name) return showToast('请填写企业微信英文名');
-    if (!remark) return showToast('请填写具体需求描述');
+    if (!remark) return showToast('请填写需求内容');
 
     const payload = {
-      name, services, budget, remark,
+      services, remark,
       time: new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
     };
 
-    const specialistRTX = getSpecialistRTX(name);
-    const msg = buildWeComMsg(payload, [specialistRTX]);
+    const msg = buildWeComMsg(payload);
 
     try {
       const btn = document.querySelector('.submit-btn');
       btn.disabled = true;
-      btn.textContent = '提交中...';
+      btn.textContent = '通知中...';
 
       const resp = await fetch(WEBHOOK_URL, {
         method: 'POST',
@@ -684,18 +627,18 @@
       } else {
         showToast('提交失败，请稍后重试（错误码：' + result.errcode + '）');
         btn.disabled = false;
-        btn.textContent = '提交咨询';
+        btn.textContent = '通知专员';
       }
     } catch (e) {
       showToast('网络异常，请检查 Webhook 配置');
       console.error(e);
       const btn = document.querySelector('.submit-btn');
       btn.disabled = false;
-      btn.textContent = '提交咨询';
+      btn.textContent = '通知专员';
     }
   }
 
-  function buildWeComMsg(p, mentionList) {
+  function buildWeComMsg(p) {
     const servicesText = p.services.map(s => `• ${s}`).join('\n');
     const text =
 `【数码选购咨询申请】
@@ -703,14 +646,10 @@
 📦 咨询类型：
 ${servicesText}
 ━━━━━━━━━━━━━━
-👤 申请人：${p.name}
-💰 预算范围：${p.budget || '未指定'}
-📝 需求详情：${p.remark}
+📝 需求内容：${p.remark}
 ━━━━━━━━━━━━━━
 ⏰ 申请时间：${p.time}`;
-    const msg = { msgtype: 'text', text: { content: text } };
-    if (mentionList && mentionList.length > 0) msg.text.mentioned_list = mentionList;
-    return msg;
+    return { msgtype: 'text', text: { content: text } };
   }
 
   function showToast(msg) {
@@ -725,13 +664,24 @@ ${servicesText}
       cb.checked = false;
       cb.closest('.svc-card').classList.remove('selected');
     });
-    document.getElementById('userName').value = '';
-    document.getElementById('budget').value = '';
     document.getElementById('remark').value = '';
+    const g = document.getElementById('remarkGuide');
+    if (g) g.style.display = '';
+    updateGuide();
     const btn = document.querySelector('.submit-btn');
     btn.disabled = false;
-    btn.textContent = '提交咨询';
+    btn.textContent = '通知专员';
   }
+
+  // 需求描述浮层引导
+  (function() {
+    const ta = document.getElementById('remark');
+    const guide = document.getElementById('remarkGuide');
+    if (ta && guide) {
+      ta.addEventListener('focus', () => { guide.style.display = 'none'; });
+      ta.addEventListener('blur', () => { if (!ta.value.trim()) guide.style.display = ''; });
+    }
+  })();
 </script>
 </body>
 </html>
